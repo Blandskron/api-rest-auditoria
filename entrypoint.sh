@@ -4,7 +4,7 @@ echo "🛠 Ejecutando migraciones..."
 npx prisma migrate deploy
 
 echo "🌱 Ejecutando seed..."
-npx prisma db seed
+npx ts-node dist/prisma/seed.js || echo "⚠️ Seed no encontrado o falló"
 
 echo "🚀 Iniciando servidor..."
-node dist/server.js
+node dist/src/server.js

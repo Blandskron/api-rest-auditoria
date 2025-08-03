@@ -2,28 +2,28 @@ FROM node:18-alpine
 
 WORKDIR /app
 
-# Copiar archivos necesarios primero
+# Copiar dependencias y config primero
 COPY package*.json ./
 COPY tsconfig.json ./
 COPY prisma ./prisma
 COPY src ./src
 COPY entrypoint.sh ./entrypoint.sh
 
-# Instalación de dependencias
+# Instalar dependencias
 RUN npm install
 RUN npm install -D typescript ts-node
 
 # Generar Prisma Client
 RUN npx prisma generate
 
-# Compilar TypeScript a JavaScript
+# Compilar todo el código TS (incluye src + prisma/seed.ts)
 RUN npx tsc
 
-# Dar permisos al script de arranque
+# Dar permisos al script
 RUN chmod +x entrypoint.sh
 
-# Exponer puerto
+# Puerto expuesto
 EXPOSE 3000
 
-# Usar el script como entrypoint
+# Entrypoint
 ENTRYPOINT ["./entrypoint.sh"]

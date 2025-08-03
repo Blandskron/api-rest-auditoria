@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   api:
-    image: blandskron/api-auditoria:latest
+    build: .
     container_name: auditoria-api
     ports:
       - '3000:3000'
@@ -10,3 +10,6 @@ services:
       - PORT=3000
       - JWT_SECRET=supersecreto123
       - DATABASE_URL=file:./dev.db
+    volumes:
+      - .:/app
+      - /app/node_modules
